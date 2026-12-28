@@ -9,7 +9,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 const inputCls =
   "w-full rounded-xl border border-ink/10 bg-white px-4 py-3.5 text-ink outline-none transition placeholder:text-ink/35 focus:border-accent focus:ring-4 focus:ring-accent/15";
 
-export function ContactForm({ compact = false }: { compact?: boolean }) {
+export function ContactForm({ compact = false, defaultInterest = "" }: { compact?: boolean; defaultInterest?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
 
@@ -41,7 +41,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
         <CheckCircle2 className="h-14 w-14 text-emerald-500" strokeWidth={1.5} />
         <h3 className="mt-5 font-display text-3xl">Thank you!</h3>
         <p className="mt-3 max-w-sm text-stone">
-          Our property advisor will call you within one working day.
+          Our advisor will call you within one working day.
         </p>
         <button onClick={() => setStatus("idle")} className="mt-6 text-sm font-semibold text-accent-dark underline">
           Send another enquiry
@@ -76,9 +76,9 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
         </label>
         <label className="block">
           <span className="sr-only">Interested in</span>
-          <select name="interest" defaultValue="" className={inputCls}>
+          <select name="interest" defaultValue={defaultInterest} className={inputCls}>
             <option value="" disabled>
-              I&apos;m interested in…
+              I&apos;m interested inâ€¦
             </option>
             {projects.map((p) => (
               <option key={p.slug} value={p.name}>
@@ -87,6 +87,8 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
             ))}
             <option value="Construction on my plot">Construction on my plot</option>
             <option value="Interior / Renovation">Interior / Renovation</option>
+            <option value="Solar: Residential rooftop">Solar: Residential rooftop</option>
+            <option value="Solar: Commercial / Industrial">Solar: Commercial / Industrial</option>
             <option value="Other">Something else</option>
           </select>
         </label>
@@ -107,7 +109,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
       >
         {status === "sending" ? (
           <>
-            <Loader2 className="h-5 w-5 animate-spin" /> Sending…
+            <Loader2 className="h-5 w-5 animate-spin" /> Sendingâ€¦
           </>
         ) : (
           <>

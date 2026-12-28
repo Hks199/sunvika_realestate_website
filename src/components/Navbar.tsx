@@ -59,13 +59,13 @@ export function Navbar() {
               <Link
                 key={l.href}
                 href={l.href}
-                className={`group relative px-4 py-2 text-sm font-semibold tracking-wide transition-colors ${
+                className={`group relative px-3 py-2 text-sm font-semibold tracking-wide transition-colors xl:px-4 ${
                   active ? "text-accent" : dark ? "text-white/85 hover:text-white" : "text-navy/75 hover:text-navy"
                 }`}
               >
                 {l.label}
                 <span
-                  className={`absolute inset-x-4 -bottom-0.5 h-0.5 origin-left rounded-full bg-accent transition-transform duration-500 ${
+                  className={`absolute inset-x-3 -bottom-0.5 xl:inset-x-4 h-0.5 origin-left rounded-full bg-accent transition-transform duration-500 ${
                     active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   }`}
                 />
@@ -111,7 +111,7 @@ export function Navbar() {
 
       {/* Mobile menu: expands as a circle from the menu button */}
       <div
-        className={`fixed inset-0 -z-10 flex h-[100dvh] flex-col bg-ink px-6 pt-28 transition-[clip-path] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden ${
+        className={`fixed inset-0 -z-10 flex h-[100dvh] flex-col overflow-y-auto bg-ink px-6 pb-10 pt-28 transition-[clip-path] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden ${
           open ? "[clip-path:circle(150%_at_100%_0)]" : "pointer-events-none [clip-path:circle(0%_at_100%_0)]"
         }`}
       >
@@ -121,7 +121,7 @@ export function Navbar() {
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className={`flex items-center justify-between border-b border-white/10 py-5 font-display text-3xl font-bold transition-all duration-700 ${
+              className={`flex items-center justify-between border-b border-white/10 py-4 font-display text-3xl font-bold transition-all duration-700 ${
                 isActive(l.href) ? "text-accent" : "text-white"
               } ${open ? "translate-x-0 opacity-100" : "-translate-x-8 opacity-0"}`}
               style={{ transitionDelay: open ? `${150 + i * 70}ms` : "0ms" }}

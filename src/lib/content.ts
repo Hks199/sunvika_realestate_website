@@ -37,6 +37,20 @@ export const services = [
     text: "Give an old property a new life with structural upgrades, extensions and modern finishes.",
     image: photo("photo-1503387762-592deb58ef4e", 900),
   },
+  {
+    icon: "Sun",
+    title: "Residential Solar",
+    text: "Rooftop solar for homes and societies, with subsidy support and net metering. Cut your bill by up to 90%.",
+    image: photo("photo-1624397640148-949b1732bb0a", 900),
+    href: "/solar#residential",
+  },
+  {
+    icon: "Factory",
+    title: "Commercial Solar",
+    text: "Rooftop and ground-mounted plants for shops, offices, schools and factories, from 25 kW to 1 MW+.",
+    image: photo("photo-1613665813446-82a78c468a1d", 900),
+    href: "/solar#commercial",
+  },
 ] as const;
 
 export const whyUs = [

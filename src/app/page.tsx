@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Award, CheckCircle2, Play } from "lucide-react";
+import { ArrowRight, Award, CheckCircle2, Factory, House, Play, Sun } from "lucide-react";
 import { photo, stats } from "@/lib/site";
 import { projects } from "@/lib/projects";
 import { partners, process, services, whyUs } from "@/lib/content";
@@ -15,6 +15,7 @@ import { Icon } from "@/components/Icon";
 import { WordReveal } from "@/components/WordReveal";
 import { Magnetic, Parallax, Tilt } from "@/components/Motion";
 import { BrandMark, BrandShapes } from "@/components/Brand";
+import { SolarScene } from "@/components/solar/SolarScene";
 
 export default function HomePage() {
   return (
@@ -200,11 +201,14 @@ export default function HomePage() {
               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
             </Link>
           </div>
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {services.map((s, i) => (
-              <Reveal key={s.title} delay={(i % 3) * 120} variant="up">
+              <Reveal key={s.title} delay={(i % 4) * 110} variant="up">
                 <Tilt max={5} className="h-full rounded-3xl">
-                  <article className="group relative h-full overflow-hidden rounded-3xl bg-white p-8 transition duration-500 hover:shadow-[0_30px_60px_-25px_rgba(1,1,124,0.4)]">
+                  <Link
+                    href={"href" in s ? s.href : "/services"}
+                    className="group relative block h-full overflow-hidden rounded-3xl bg-white p-8 transition duration-500 hover:shadow-[0_30px_60px_-25px_rgba(1,1,124,0.4)]"
+                  >
                     <Image
                       src={s.image}
                       alt=""
@@ -220,15 +224,75 @@ export default function HomePage() {
                       </span>
                       <h3 className="mt-7 font-display text-2xl text-navy transition group-hover:text-white">{s.title}</h3>
                       <p className="mt-3 leading-relaxed text-stone transition group-hover:text-white/75">{s.text}</p>
-                      <span className="mt-6 block font-display text-5xl font-extrabold text-navy/5 transition group-hover:text-white/10">
-                        0{i + 1}
+                      <span className="mt-6 flex items-end justify-between">
+                        <span className="font-display text-5xl font-extrabold text-navy/5 transition group-hover:text-white/10">
+                          0{i + 1}
+                        </span>
+                        <ArrowRight className="mb-2 h-5 w-5 -translate-x-3 text-accent opacity-0 transition duration-500 group-hover:translate-x-0 group-hover:opacity-100" />
                       </span>
                     </div>
-                  </article>
+                  </Link>
                 </Tilt>
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ───────── Solar ───────── */}
+      <section className="py-28">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <Reveal
+            variant="zoom"
+            className="relative grid items-center gap-10 overflow-hidden rounded-[2.5rem] bg-ink p-8 md:p-14 lg:grid-cols-[1fr_1.05fr]"
+          >
+            <div className="pointer-events-none absolute -right-32 -top-32 h-[30rem] w-[30rem] rounded-full bg-accent/25 blur-[110px]" />
+            <div className="pointer-events-none absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-navy blur-[100px]" />
+            <div className="relative">
+              <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.25em] text-accent-light">
+                <Sun className="h-4 w-4 animate-[spin_12s_linear_infinite]" /> Sunvika Solar
+              </span>
+              <h2 className="mt-6 font-display text-4xl leading-[1.1] text-white md:text-5xl">
+                Let your building <em className="text-accent-gradient">power itself</em>
+              </h2>
+              <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/65">
+                Rooftop solar for homes and businesses, with subsidy support, net metering and a 25-year warranty. Lower
+                bills from the first month.
+              </p>
+              <div className="mt-9 grid gap-4 sm:grid-cols-2">
+                {[
+                  { href: "/solar#residential", Icon: House, title: "Residential", text: "Homes, villas & societies" },
+                  { href: "/solar#commercial", Icon: Factory, title: "Commercial", text: "Shops, offices & factories" },
+                ].map(({ href, Icon: I, title, text }) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-5 transition duration-500 hover:-translate-y-1 hover:border-accent"
+                  >
+                    <span className="absolute inset-0 origin-left scale-x-0 bg-accent transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100" />
+                    <span className="relative flex items-center justify-between">
+                      <I className="h-8 w-8 text-accent transition-colors duration-500 group-hover:text-white" strokeWidth={1.5} />
+                      <ArrowRight className="h-5 w-5 text-white/40 transition duration-500 group-hover:translate-x-1 group-hover:text-white" />
+                    </span>
+                    <span className="relative mt-4 block font-display text-xl font-bold text-white">{title}</span>
+                    <span className="relative text-sm text-white/55 transition-colors duration-500 group-hover:text-white/85">
+                      {text}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+              <Link
+                href="/solar#calculator"
+                className="group mt-8 inline-flex items-center gap-2 font-semibold text-accent-light"
+              >
+                <span className="link-underline">Calculate your savings</span>
+                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+              </Link>
+            </div>
+            <div className="relative">
+              <SolarScene className="w-full drop-shadow-[0_40px_60px_rgba(0,0,0,0.45)]" />
+            </div>
+          </Reveal>
         </div>
       </section>
 

@@ -13,7 +13,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Residential development, custom villas, commercial construction, turnkey contracting, interiors and renovation by Sunvika.",
+    "Residential development, custom villas, commercial construction, turnkey contracting, interiors, renovation and residential & commercial solar installation by Sunvika.",
 };
 
 const details: Record<string, string[]> = {
@@ -23,6 +23,8 @@ const details: Record<string, string[]> = {
   "Turnkey Contracting": ["Fixed-price contracts", "Weekly progress reports", "Third-party quality audits"],
   "Interior Design": ["Modular kitchens & wardrobes", "False ceilings & lighting", "Furniture & décor"],
   "Renovation & Remodelling": ["Structural strengthening", "Floor additions", "Waterproofing & repairs"],
+  "Residential Solar": ["PM Surya Ghar subsidy support", "On-grid & hybrid systems", "Net metering handled for you"],
+  "Commercial Solar": ["25 kW to 1 MW+ plants", "CAPEX or zero-upfront RESCO", "Remote monitoring & maintenance"],
 };
 
 export default function ServicesPage() {
@@ -32,7 +34,7 @@ export default function ServicesPage() {
         crumb="Services"
         eyebrow="What we do"
         title={["One partner for", { accent: "every stage" }, "of building"]}
-        text="Planning, design, construction, interiors and after-sales care, all under one roof."
+        text="Planning, design, construction, interiors, solar energy and after-sales care, all under one roof."
         image={photo("photo-1503387762-592deb58ef4e", 2400)}
       />
 
@@ -72,10 +74,11 @@ export default function ServicesPage() {
                   ))}
                 </ul>
                 <Link
-                  href="/contact"
+                  href={"href" in s ? s.href : "/contact"}
                   className="group mt-10 inline-flex items-center gap-3 font-semibold text-accent-dark"
                 >
-                  Discuss your project <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" />
+                  {"href" in s ? "Explore solar solutions" : "Discuss your project"}
+                  <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" />
                 </Link>
               </Reveal>
             </div>
