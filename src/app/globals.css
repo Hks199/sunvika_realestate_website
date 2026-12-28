@@ -1,26 +1,357 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ───────── Brand palette (from the Sunvika logo) ─────────
+   Navy  #01017C  ·  Orange #FC6A00                         */
+@theme {
+  --color-navy: #01017c;
+  --color-ink: #05073d; /* deepest navy, dark sections */
+  --color-ink-2: #0a0d57;
+  --color-ink-3: #13187a;
+  --color-accent: #fc6a00; /* brand orange */
+  --color-accent-light: #ff9440;
+  --color-accent-dark: #d95a00;
+  --color-cream: #f6f7fb;
+  --color-sand: #eceef8;
+  --color-stone: #5d6283;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-montserrat);
+  --font-sans: var(--font-manrope);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+h1 em,
+h2 em,
+h3 em {
+  font-style: normal;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* ───────── Eyebrow label ───────── */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-accent-dark);
+}
+.eyebrow::before {
+  content: "";
+  width: 2.25rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-navy));
+  transition: width 1s var(--ease-out-expo) 0.2s;
+}
+.eyebrow-light {
+  color: var(--color-accent-light);
+}
+.eyebrow-light::before {
+  background: linear-gradient(90deg, var(--color-accent), #fff);
+}
+.reveal:not(.is-visible) .eyebrow::before {
+  width: 0;
+}
+
+.text-accent-gradient {
+  background: linear-gradient(100deg, #ffb070 0%, #fc6a00 40%, #ff9440 65%, #e25e00 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 6s ease-in-out infinite alternate;
+}
+@keyframes gradient-pan {
+  to {
+    background-position: 100% center;
+  }
+}
+
+/* ───────── Scroll reveal variants ───────── */
+.reveal {
+  transition:
+    opacity 1s var(--ease-out-expo),
+    transform 1.1s var(--ease-out-expo),
+    clip-path 1.3s var(--ease-out-expo),
+    filter 1s var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-up:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(40px);
+}
+.reveal-left:not(.is-visible) {
+  opacity: 0;
+  transform: translateX(-60px);
+}
+.reveal-right:not(.is-visible) {
+  opacity: 0;
+  transform: translateX(60px);
+}
+.reveal-zoom:not(.is-visible) {
+  opacity: 0;
+  transform: scale(0.92);
+}
+.reveal-blur:not(.is-visible) {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(20px);
+}
+/* Image wipe: the children reveal from the bottom with a counter-zoom.
+   The clip goes on the children, not the observed element itself:
+   IntersectionObserver treats a fully clipped element as never visible. */
+.reveal-mask > * {
+  clip-path: inset(0 0 0 0);
+  transition:
+    clip-path 1.4s var(--ease-out-expo),
+    transform 1.6s var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-mask:not(.is-visible) > * {
+  clip-path: inset(100% 0 0 0);
+}
+.reveal-mask:not(.is-visible) img {
+  transform: scale(1.3);
+}
+
+/* ───────── Word-by-word heading reveal ───────── */
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.word > span {
+  display: inline-block;
+  transform: translateY(110%) rotate(4deg);
+  transform-origin: left bottom;
+  animation: word-up 1.1s var(--ease-out-expo) forwards;
+  animation-delay: calc(var(--intro, 0s) + var(--base-delay, 0ms) + var(--i) * 70ms);
+}
+@keyframes word-up {
+  to {
+    transform: none;
+  }
+}
+
+/* ───────── Keyframes & helpers ───────── */
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.15);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.animate-slow-zoom {
+  animation: slow-zoom 10s var(--ease-out-expo) forwards;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fade-up {
+  opacity: 0;
+  animation: fade-up 1.1s var(--ease-out-expo) forwards;
+  animation-delay: calc(var(--intro, 0s) + var(--d, 0ms));
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-18px) rotate(var(--r, 0deg));
+  }
+}
+.animate-float {
+  animation: float 7s ease-in-out infinite;
+}
+
+@keyframes scroll-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+.animate-scroll-dot {
+  animation: scroll-dot 1.8s ease-in-out infinite;
+}
+
+/* Button light sweep */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.9s var(--ease-out-expo);
+}
+.btn-shine:hover::after {
+  transform: translateX(120%);
+}
+
+/* Animated underline link */
+.link-underline {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.5s var(--ease-out-expo);
+}
+.link-underline:hover {
+  background-size: 100% 1px;
+}
+
+/* ───────── Page transition (template.tsx) ───────── */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-transition {
+  animation: page-in 0.8s var(--ease-out-expo) both;
+}
+@keyframes wipe-out {
+  0% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0);
+  }
+}
+.page-wipe {
+  transform-origin: top;
+  animation: wipe-out 0.9s var(--ease-out-expo) 0.05s both;
+}
+
+/* ───────── Preloader ───────── */
+.preloader {
+  animation: preloader-out 1s var(--ease-out-expo) 1.9s forwards;
+}
+@keyframes preloader-out {
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}
+.preloader-top,
+.preloader-bottom {
+  transform-box: fill-box;
+}
+.preloader-top {
+  animation: piece-in-left 0.9s var(--ease-out-expo) 0.15s both;
+}
+.preloader-bottom {
+  animation: piece-in-right 0.9s var(--ease-out-expo) 0.3s both;
+}
+@keyframes piece-in-left {
+  from {
+    transform: translate(-60%, -30%);
+    opacity: 0;
+  }
+}
+@keyframes piece-in-right {
+  from {
+    transform: translate(60%, 30%);
+    opacity: 0;
+  }
+}
+.preloader-word {
+  animation: word-wipe 1s var(--ease-out-expo) 0.75s both;
+}
+@keyframes word-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-12px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.preloader-bar {
+  transform-origin: left;
+  animation: bar-grow 1.6s var(--ease-out-expo) 0.2s both;
+}
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ───────── Reduced motion ───────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .word > span {
+    transform: none;
+  }
 }
