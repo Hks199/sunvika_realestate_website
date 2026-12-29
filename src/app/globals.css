@@ -340,6 +340,218 @@ h3 em {
   }
 }
 
+/* ───────── 3D villa tour (home hero) ───────── */
+.tour-stage {
+  cursor: grab;
+}
+.tour-stage.is-dragging {
+  cursor: grabbing;
+}
+/* --walk (0–1) is driven by the engine while walking between rooms */
+.tour-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: blur(calc(var(--walk, 0) * 2.5px)) brightness(calc(1 + var(--walk, 0) * 0.12));
+}
+.tour-vignette {
+  z-index: 1;
+  background: radial-gradient(ellipse at center, transparent 30%, rgba(5, 7, 61, 0.9) 100%);
+  opacity: var(--walk, 0);
+}
+.tour-hotspot {
+  transition: opacity 0.5s ease;
+  will-change: transform;
+}
+.tour-fallback {
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+  background-position: 0 50%;
+  animation: pano-pan 80s linear infinite;
+}
+@keyframes pano-pan {
+  to {
+    background-position: -200svh 50%;
+  }
+}
+.tour-hint-icon {
+  animation: hint-move 2.4s ease-in-out infinite;
+}
+@keyframes hint-move {
+  0%,
+  100% {
+    transform: translate(-4px, 0);
+  }
+  50% {
+    transform: translate(6px, -3px);
+  }
+}
+
+/* Service video slider: the footage leans toward the mouse for depth */
+.hero-parallax {
+  position: absolute;
+  inset: -4%;
+  transform: translate3d(calc(var(--mx, 0) * -22px), calc(var(--my, 0) * -16px), 0)
+    rotateY(calc(var(--mx, 0) * 2.5deg)) rotateX(calc(var(--my, 0) * -2deg));
+  transition: transform 0.9s var(--ease-out-expo);
+}
+.hero-depth {
+  transform: translate3d(calc(var(--mx, 0) * 12px), calc(var(--my, 0) * 8px), 0);
+  transition: transform 0.9s var(--ease-out-expo);
+}
+
+/* ───────── Home hero video slider ───────── */
+.hero-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: 1200px;
+  visibility: hidden;
+  z-index: 0;
+}
+.hero-layer.is-current {
+  visibility: visible;
+  z-index: 2;
+  animation: layer-in 1.35s var(--ease-out-expo) both;
+}
+.hero-layer.is-leaving {
+  visibility: visible;
+  z-index: 1;
+  animation: layer-out 1.35s var(--ease-out-expo) both;
+}
+/* The new slide wipes in from the side you're heading to; the old one keeps playing underneath. */
+@keyframes layer-in {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes layer-in-back {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+[data-dir="-1"] .hero-layer.is-current {
+  animation-name: layer-in-back;
+}
+@keyframes layer-out {
+  to {
+    transform: scale(0.94) translateX(-4%);
+    filter: brightness(0.35);
+  }
+}
+[data-dir="-1"] .hero-layer.is-leaving {
+  animation-name: layer-out-back;
+}
+@keyframes layer-out-back {
+  to {
+    transform: scale(0.94) translateX(4%);
+    filter: brightness(0.35);
+  }
+}
+/* Slow push-in on the incoming video */
+.hero-layer.is-current .hero-video {
+  animation: video-in 8s var(--ease-out-expo) both;
+}
+@keyframes video-in {
+  from {
+    transform: scale(1.3);
+  }
+  to {
+    transform: scale(1.04);
+  }
+}
+/* Glowing light edge that travels with the wipe */
+.hero-sweep {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  z-index: 2;
+  width: 140px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(252, 106, 0, 0.9), rgba(252, 106, 0, 0.25) 30%, transparent);
+  mix-blend-mode: screen;
+  animation: sweep-left 1.35s var(--ease-out-expo) both;
+}
+@keyframes sweep-left {
+  from {
+    transform: translateX(100vw);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 0;
+  }
+}
+[data-dir="-1"] .hero-sweep {
+  left: auto;
+  right: 0;
+  background: linear-gradient(270deg, rgba(252, 106, 0, 0.9), rgba(252, 106, 0, 0.25) 30%, transparent);
+  animation-name: sweep-right;
+}
+@keyframes sweep-right {
+  from {
+    transform: translateX(-100vw);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 0;
+  }
+}
+.slide-progress {
+  transform-origin: left;
+  animation-name: slide-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+@keyframes slide-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.animate-count {
+  animation: count-up 0.7s var(--ease-out-expo) both;
+}
+@keyframes count-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* Big outlined marquee text */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(1, 1, 124, 0.45);
+  transition:
+    color 0.5s,
+    -webkit-text-stroke-color 0.5s;
+}
+.text-outline:hover {
+  color: var(--color-accent);
+  -webkit-text-stroke-color: var(--color-accent);
+}
+.animate-marquee-reverse {
+  animation: marquee 45s linear infinite reverse;
+}
+.animate-marquee-reverse:hover {
+  animation-play-state: paused;
+}
+
 /* ───────── Solar ───────── */
 /* Content swap (segment tabs). No intro delay: runs on user interaction. */
 @keyframes swap-in {

@@ -78,7 +78,7 @@ export function ContactForm({ compact = false, defaultInterest = "" }: { compact
           <span className="sr-only">Interested in</span>
           <select name="interest" defaultValue={defaultInterest} className={inputCls}>
             <option value="" disabled>
-              I&apos;m interested inâ€¦
+              I&apos;m interested in…
             </option>
             {projects.map((p) => (
               <option key={p.slug} value={p.name}>
@@ -109,7 +109,7 @@ export function ContactForm({ compact = false, defaultInterest = "" }: { compact
       >
         {status === "sending" ? (
           <>
-            <Loader2 className="h-5 w-5 animate-spin" /> Sendingâ€¦
+            <Loader2 className="h-5 w-5 animate-spin" /> Sending…
           </>
         ) : (
           <>

@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { Preloader } from "@/components/Preloader";
 import { ScrollProgress } from "@/components/ScrollProgress";
+import { MobileActions } from "@/components/MobileActions";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -55,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       // Delays hero entrance animations until the preloader lifts (see IntroClock)
       style={{ "--intro": "2s" } as React.CSSProperties}
     >
-      <body className="flex min-h-screen flex-col">
+      <body className="flex min-h-screen flex-col pb-20 md:pb-0">
         <Preloader />
         <ScrollProgress />
         <Suspense>
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="flex-1">{children}</main>
         <Footer />
         <WhatsAppButton />
+        <MobileActions />
       </body>
     </html>
   );

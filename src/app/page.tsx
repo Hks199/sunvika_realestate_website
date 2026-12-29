@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Award, CheckCircle2, Factory, House, Play, Sun } from "lucide-react";
-import { photo, stats } from "@/lib/site";
+import { ArrowRight, Award, CheckCircle2, Clock, Factory, House, MapPin, Phone, Sun } from "lucide-react";
+import { photo, site, stats } from "@/lib/site";
 import { projects } from "@/lib/projects";
 import { partners, process, services, whyUs } from "@/lib/content";
 import { Counter } from "@/components/Counter";
@@ -10,9 +10,9 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { ProjectGrid } from "@/components/ProjectGrid";
 import { Testimonials } from "@/components/Testimonials";
 import { ContactForm } from "@/components/ContactForm";
-import { CtaBanner } from "@/components/CtaBanner";
-import { Icon } from "@/components/Icon";
-import { WordReveal } from "@/components/WordReveal";
+import { Icon, Whatsapp } from "@/components/Icon";
+import { HeroSlider } from "@/components/HeroSlider";
+import { VillaTour } from "@/components/VillaTour";
 import { Magnetic, Parallax, Tilt } from "@/components/Motion";
 import { BrandMark, BrandShapes } from "@/components/Brand";
 import { SolarScene } from "@/components/solar/SolarScene";
@@ -20,95 +20,28 @@ import { SolarScene } from "@/components/solar/SolarScene";
 export default function HomePage() {
   return (
     <>
-      {/* ───────── Hero ───────── */}
-      <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-ink">
-        <Parallax speed={0.35} className="absolute inset-[-15%_0]">
-          <Image
-            src={photo("photo-1600596542815-ffad4c1539a9", 2400)}
-            alt="Modern luxury home at dusk"
-            fill
-            preload
-            fetchPriority="high"
-            sizes="100vw"
-            className="animate-slow-zoom object-cover"
-          />
-        </Parallax>
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-navy/20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/40" />
-        <BrandMark
-          light
-          className="animate-float pointer-events-none absolute -right-16 top-24 hidden w-[26rem] opacity-[0.07] lg:block [--r:-8deg]"
-        />
+      <VillaTour />
 
-        <div className="relative mx-auto grid w-full max-w-7xl gap-12 px-5 pb-36 pt-36 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:px-8">
-          <div>
-            <span className="eyebrow eyebrow-light animate-fade-up">Powering tomorrow · Building today</span>
-            <h1 className="mt-6 font-display text-5xl font-extrabold leading-[1.05] text-white sm:text-6xl lg:text-[5rem]">
-              <WordReveal parts={["The art of building", { accent: "your forever" }, "home."]} baseDelay={100} />
-            </h1>
-            <p className="animate-fade-up mt-7 max-w-xl text-lg leading-relaxed text-white/70 [--d:650ms]">
-              Premium apartments, villas and commercial spaces, designed with care and delivered on time,
-              backed by {stats[0].value}+ years of building trust.
-            </p>
-            <div className="animate-fade-up mt-10 flex flex-wrap items-center gap-6 [--d:800ms]">
-              <Magnetic>
-                <Link
-                  href="/projects"
-                  className="btn-shine group inline-flex items-center gap-3 rounded-full bg-accent px-8 py-4 font-semibold text-white shadow-[0_18px_40px_-15px_rgba(252,106,0,0.9)] transition hover:bg-accent-dark"
-                >
-                  Explore Projects
-                  <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" />
-                </Link>
-              </Magnetic>
-              <Link href="/about" className="group inline-flex items-center gap-4 font-semibold text-white">
-                <span className="relative grid h-14 w-14 place-items-center rounded-full border border-white/30 backdrop-blur transition duration-500 group-hover:border-accent group-hover:bg-accent">
-                  <span className="absolute inset-0 animate-ping rounded-full border border-white/30 [animation-duration:2.5s]" />
-                  <Play className="h-5 w-5 fill-current" />
-                </span>
-                <span className="link-underline">Our Story</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Floating enquiry card */}
-          <div className="animate-fade-up hidden [--d:950ms] lg:block">
-            <div className="relative ml-auto max-w-md rounded-3xl border border-white/15 bg-white/10 p-8 shadow-2xl backdrop-blur-xl">
-              <div className="absolute -top-px left-10 right-10 h-px bg-gradient-to-r from-transparent via-accent to-transparent" />
-              <p className="font-display text-2xl font-bold text-white">Find your dream home</p>
-              <p className="mt-1 text-sm text-white/60">Get a call back from our property advisor.</p>
-              <div className="mt-6 [&_input]:bg-white/95 [&_p]:text-white/50 [&_select]:bg-white/95">
-                <ContactForm compact />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Scroll cue */}
-        <div className="animate-fade-up absolute bottom-32 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[0.65rem] uppercase tracking-[0.3em] text-white/50 [--d:1200ms] md:flex">
-          <span className="flex h-10 w-6 justify-center rounded-full border border-white/30 pt-2">
-            <span className="animate-scroll-dot h-2 w-1 rounded-full bg-accent" />
-          </span>
-          Scroll
-        </div>
-
-        {/* Stats strip */}
-        <div className="absolute inset-x-0 bottom-0 border-t border-white/10 bg-ink/70 backdrop-blur-md">
-          <div className="mx-auto grid max-w-7xl grid-cols-2 px-5 md:grid-cols-4 lg:px-8">
-            {stats.map((s, i) => (
-              <div
-                key={s.label}
-                className="animate-fade-up border-white/10 py-5 text-center md:border-l md:first:border-l-0"
-                style={{ "--d": `${1000 + i * 100}ms` } as React.CSSProperties}
-              >
-                <p className="font-display text-3xl font-bold text-accent md:text-4xl">
-                  <Counter value={s.value} suffix={s.suffix} decimals={s.decimals} />
-                </p>
-                <p className="mt-1 text-xs uppercase tracking-[0.2em] text-white/55">{s.label}</p>
-              </div>
-            ))}
-          </div>
+      {/* ───────── Stats band ───────── */}
+      <section className="relative overflow-hidden bg-navy">
+        <div className="absolute inset-0 bg-gradient-to-r from-navy via-ink-3 to-navy" />
+        <div className="relative mx-auto grid max-w-7xl grid-cols-2 px-5 md:grid-cols-4 lg:px-8">
+          {stats.map((s, i) => (
+            <Reveal
+              key={s.label}
+              delay={i * 110}
+              className="group border-white/10 py-10 text-center even:border-l md:border-l md:first:border-l-0"
+            >
+              <p className="font-display text-4xl font-extrabold text-white transition-colors duration-500 group-hover:text-accent md:text-5xl">
+                <Counter value={s.value} suffix={s.suffix} decimals={s.decimals} />
+              </p>
+              <p className="mt-2 text-xs font-semibold uppercase tracking-[0.22em] text-white/55">{s.label}</p>
+              <span className="mx-auto mt-4 block h-0.5 w-8 bg-accent transition-all duration-700 group-hover:w-20" />
+            </Reveal>
+          ))}
         </div>
       </section>
+      <HeroSlider as="h2" />
 
       {/* ───────── About ───────── */}
       <section className="relative overflow-hidden py-28">
@@ -296,6 +229,32 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ───────── Services marquee ───────── */}
+      <section aria-hidden className="overflow-hidden py-14 [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
+        <div className="-rotate-2">
+          <div className="animate-marquee flex w-max items-center gap-10 [animation-duration:55s]">
+            {[0, 1].map((k) =>
+              ["Construction", "Residential", "Villas", "Interiors", "Commercial", "Solar", "Architecture"].map((w) => (
+                <span key={`${k}-${w}`} className="flex items-center gap-10 font-display text-6xl font-extrabold md:text-8xl">
+                  <span className="text-outline cursor-default">{w}</span>
+                  <span className="h-4 w-4 rotate-45 bg-accent" />
+                </span>
+              )),
+            )}
+          </div>
+          <div className="animate-marquee-reverse mt-8 flex w-max items-center gap-10 [animation-duration:60s]">
+            {[0, 1].map((k) =>
+              ["On-time delivery", "Fixed pricing", "RERA registered", "Premium materials", "Lifetime support"].map((w) => (
+                <span key={`${k}-${w}`} className="flex items-center gap-10 font-display text-3xl font-bold text-navy/80 md:text-5xl">
+                  {w}
+                  <BrandMark className="h-8 w-8 md:h-10 md:w-10" />
+                </span>
+              )),
+            )}
+          </div>
+        </div>
+      </section>
+
       {/* ───────── Projects ───────── */}
       <section className="relative overflow-hidden bg-ink py-28">
         <BrandShapes light />
@@ -432,7 +391,57 @@ export default function HomePage() {
         </div>
       </section>
 
-      <CtaBanner />
+      {/* ───────── Enquiry ───────── */}
+      <section className="relative overflow-hidden bg-ink py-28">
+        <BrandShapes light />
+        <div className="pointer-events-none absolute -left-40 top-0 h-[30rem] w-[30rem] rounded-full bg-accent/15 blur-[120px]" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-[1fr_1.1fr] lg:px-8">
+          <div>
+            <SectionHeading
+              light
+              eyebrow="Let's talk"
+              title={
+                <>
+                  Ready to build? <em className="text-accent">Let&apos;s plan it together.</em>
+                </>
+              }
+              text="Tell us what you have in mind. A Sunvika advisor will call you back within one working day with ideas, timelines and an honest estimate."
+            />
+            <div className="mt-10 grid gap-4 sm:grid-cols-3">
+              {[
+                { href: site.phoneHref, Icon: Phone, label: "Call us", value: site.phone, ext: false },
+                { href: site.whatsappHref, Icon: Whatsapp, label: "WhatsApp", value: "Chat now", ext: true },
+                { href: "/contact", Icon: MapPin, label: "Visit us", value: "Raipur office", ext: false },
+              ].map(({ href, Icon: I, label, value, ext }, i) => (
+                <Reveal key={label} delay={150 + i * 100}>
+                  <a
+                    href={href}
+                    {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/5 p-5 transition duration-500 hover:-translate-y-1 hover:border-accent hover:bg-white/10"
+                  >
+                    <span className="grid h-11 w-11 place-items-center rounded-xl bg-accent text-white transition duration-500 group-hover:rotate-[-8deg] group-hover:scale-110">
+                      <I className="h-5 w-5" />
+                    </span>
+                    <span className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-white/50">{label}</span>
+                    <span className="mt-1 font-semibold text-white">{value}</span>
+                  </a>
+                </Reveal>
+              ))}
+            </div>
+            <Reveal delay={450} className="mt-8 flex items-center gap-3 text-sm text-white/55">
+              <Clock className="h-4 w-4 text-accent" /> {site.hours}
+            </Reveal>
+          </div>
+          <Reveal variant="right" delay={150}>
+            <div className="relative rounded-[2rem] bg-white p-7 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)] md:p-10">
+              <div className="absolute -top-px left-12 right-12 h-1 rounded-b-full bg-gradient-to-r from-accent via-accent-light to-navy" />
+              <p className="font-display text-2xl font-bold text-navy md:text-3xl">Get a free consultation</p>
+              <p className="mb-7 mt-2 text-stone">No obligation. Just honest advice for your home or business.</p>
+              <ContactForm />
+            </div>
+          </Reveal>
+        </div>
+      </section>
     </>
   );
 }

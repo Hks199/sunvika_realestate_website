@@ -1,5 +1,75 @@
 import { photo } from "./site";
 
+/* ───────── Home hero slider ─────────
+   Videos live in /public/videos (Mixkit Free License clips, trimmed to 10 s loops).
+   Replace them with footage of your own sites any time: keep the same file names. */
+export type HeroSlide = {
+  id: string;
+  service: string;
+  eyebrow: string;
+  title: (string | { accent: string })[];
+  text: string;
+  href: string;
+  cta: string;
+};
+
+export const heroSlides: HeroSlide[] = [
+  {
+    id: "construction",
+    service: "Construction",
+    eyebrow: "Construction & turnkey contracting",
+    title: ["We build", { accent: "what lasts" }, "for generations."],
+    text: "End-to-end civil construction with fixed budgets, weekly progress reports and quality audits at every stage.",
+    href: "/services",
+    cta: "Start your build",
+  },
+  {
+    id: "residential",
+    service: "Residential",
+    eyebrow: "Residential buildings & townships",
+    title: ["Homes designed around", { accent: "how you live." }],
+    text: "Apartments and townships planned around light, ventilation and community, built to last decades.",
+    href: "/projects",
+    cta: "Explore projects",
+  },
+  {
+    id: "villas",
+    service: "Villas",
+    eyebrow: "Villas & custom homes",
+    title: ["Your plot. Your vision.", { accent: "Our craft." }],
+    text: "Bespoke villas designed and built from foundation to finishing, with every approval handled for you.",
+    href: "/services",
+    cta: "Design my villa",
+  },
+  {
+    id: "interiors",
+    service: "Interiors",
+    eyebrow: "Interior design",
+    title: ["Interiors that feel", { accent: "just like you." }],
+    text: "Modular kitchens, wardrobes, false ceilings, lighting and complete home styling, delivered turnkey.",
+    href: "/services",
+    cta: "Plan my interiors",
+  },
+  {
+    id: "commercial",
+    service: "Commercial",
+    eyebrow: "Commercial construction",
+    title: ["Spaces engineered for", { accent: "business." }],
+    text: "Offices, showrooms, retail and warehouses built for footfall, efficiency and long-term value.",
+    href: "/services",
+    cta: "Discuss your project",
+  },
+  {
+    id: "planning",
+    service: "Architecture",
+    eyebrow: "Architecture & planning",
+    title: ["Every great building", { accent: "starts on paper." }],
+    text: "In-house architects and engineers for planning, 3D design, structural design and approvals.",
+    href: "/contact",
+    cta: "Talk to an architect",
+  },
+];
+
 export const services = [
   {
     icon: "Building2",
