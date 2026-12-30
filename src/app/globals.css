@@ -271,7 +271,7 @@ h3 em {
   }
 }
 .page-transition {
-  animation: page-in 0.8s var(--ease-out-expo) both;
+  animation: page-in 0.8s var(--ease-out-expo) backwards; /* not "both": a held transform would trap position:fixed children */
 }
 @keyframes wipe-out {
   0% {
@@ -833,4 +833,156 @@ h3 em {
   .word > span {
     transform: none;
   }
+}
+
+/* ───────── Cost estimator ───────── */
+
+/* Accordion: animates to the panel's real height (grid rows 0fr → 1fr). */
+.accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.55s var(--ease-out-expo);
+}
+.accordion[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.accordion > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-20deg);
+  }
+  70% {
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-pop {
+  animation: pop-in 0.45s var(--ease-out-expo) both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Staggered entrance for freshly rendered lists: set --i on each item. */
+.animate-rise {
+  animation: rise-in 0.7s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, #e9ebf5 25%, #f6f7fb 50%, #e9ebf5 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+/* A short glow when a figure changes, so the eye follows the total. */
+@keyframes value-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(252, 106, 0, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgba(252, 106, 0, 0);
+  }
+}
+.animate-flash {
+  animation: value-flash 0.9s ease-out;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-modal {
+  animation: modal-in 0.5s var(--ease-out-expo) both;
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+.animate-backdrop {
+  animation: backdrop-in 0.35s ease-out both;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion,
+  .animate-pop,
+  .animate-rise,
+  .animate-flash,
+  .animate-modal,
+  .skeleton {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ───────── Printing a quotation (Save as PDF) ───────── */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+  /* Only the quotation: no navigation, footer, floating buttons or preloader. */
+  body:has(.print-doc) > :not(main) {
+    display: none !important;
+  }
+  body:has(.print-doc) {
+    padding: 0 !important;
+    background: #fff !important;
+  }
+  .print-doc {
+    padding: 0 !important;
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-avoid {
+    break-inside: avoid;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* Range slider on a light card. */
+.range-light {
+  background: linear-gradient(90deg, var(--color-accent) 0 var(--p), var(--color-sand) var(--p) 100%);
+}
+.range-light:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 6px rgba(1, 1, 124, 0.35);
 }

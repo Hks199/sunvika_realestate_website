@@ -1,6 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { useSite } from "./SiteProvider";
 
 // Geometry traced from /src/asset/SUNVIKA_Logo.png (viewBox matches the mark crop)
 const TOP = "225,0 448,0 448,47 386,47 222,210 0,210 0,165 60,165";
@@ -39,6 +41,7 @@ export function Logo({
   className?: string;
   priority?: boolean;
 }) {
+  const site = useSite();
   return (
     <Link
       href="/"

@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
-import { photo, site } from "@/lib/site";
+import { getSite } from "@/lib/data";
+import { photo } from "@/lib/site";
 import { Reveal } from "./Reveal";
 import { Magnetic } from "./Motion";
 import { BrandMark } from "./Brand";
 
-export function CtaBanner() {
+export async function CtaBanner() {
+  const { site } = await getSite();
   return (
     <section className="px-5 py-24 lg:px-8">
       <Reveal variant="zoom" className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-navy">

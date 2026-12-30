@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { photo } from "@/lib/site";
-import { projects } from "@/lib/projects";
+import { getProjects } from "@/lib/data";
 import { PageHero } from "@/components/PageHero";
 import { ProjectGrid } from "@/components/ProjectGrid";
 import { CtaBanner } from "@/components/CtaBanner";
@@ -10,7 +10,8 @@ export const metadata: Metadata = {
   description: "Explore ongoing, completed and upcoming residential, villa, plotted and commercial projects by Sunvika.",
 };
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const projects = await getProjects();
   return (
     <>
       <PageHero

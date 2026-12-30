@@ -1,10 +1,9 @@
-import { site } from "@/lib/site";
 import { Whatsapp } from "./Icon";
 
-export function WhatsAppButton() {
+export function WhatsAppButton({ href }: { href: string }) {
   return (
     <a
-      href={site.whatsappHref}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"

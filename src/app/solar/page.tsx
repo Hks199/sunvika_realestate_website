@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BadgePercent, Calculator, Check, ChevronRight, ShieldCheck, Zap } from "lucide-react";
-import { site } from "@/lib/site";
+import { getSite } from "@/lib/data";
 import { solarBenefits, solarImages } from "@/lib/solar";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -39,7 +39,8 @@ const quality = [
   "Surge protection, earthing & lightning arrestor as standard",
 ];
 
-export default function SolarPage() {
+export default async function SolarPage() {
+  const { site } = await getSite();
   return (
     <>
       {/* ───────── Hero ───────── */}

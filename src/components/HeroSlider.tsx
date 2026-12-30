@@ -4,22 +4,26 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Pause, Phone, Play } from "lucide-react";
-import { heroSlides } from "@/lib/content";
-import { site } from "@/lib/site";
+import { heroSlides as builtInSlides, type HeroSlide } from "@/lib/content";
+import { useSite } from "./SiteProvider";
 import { WordReveal } from "./WordReveal";
 import { Magnetic } from "./Motion";
 import { BrandMark } from "./Brand";
 import { hasIntro, usePageVisible, useReducedMotion } from "./useBrowser";
 
 const DURATION = 7000; // ms per slide
-const count = heroSlides.length;
 const pad = (n: number) => String(n).padStart(2, "0");
-const src = (id: string, ext: "mp4" | "jpg") => `/videos/${id}.${ext}`;
+/** Uploaded media from the admin panel, or the built-in clip named after the slide. */
+const videoOf = (s: HeroSlide) => s.video || `/videos/${s.id}.mp4`;
+const posterOf = (s: HeroSlide) => s.poster || `/videos/${s.id}.jpg`;
 
 
 type State = { index: number; prev: number | null; dir: 1 | -1 };
 
-export function HeroSlider({ as: Heading = "h1" }: { as?: "h1" | "h2" }) {
+export function HeroSlider({ as: Heading = "h1", slides = builtInSlides }: { as?: "h1" | "h2"; slides?: HeroSlide[] }) {
+  const heroSlides = slides.length ? slides : builtInSlides;
+  const count = heroSlides.length;
+  const site = useSite();
   const [{ index, prev, dir }, setState] = useState<State>({ index: 0, prev: null, dir: 1 });
   const [userPaused, setUserPaused] = useState(false);
   const [hovering, setHovering] = useState(false);
@@ -75,7 +79,7 @@ export function HeroSlider({ as: Heading = "h1" }: { as?: "h1" | "h2" }) {
     if (!active) list.forEach((v) => v?.pause());
     const t = setTimeout(() => list.forEach((v, i) => i !== index && v?.pause()), 1500);
     return () => clearTimeout(t);
-  }, [index, inView, pageVisible, reduced]);
+  }, [index, inView, pageVisible, reduced, count]);
 
   const autoplay = !reduced && started;
   const running = autoplay && !userPaused && !hovering && inView && pageVisible;
@@ -141,8 +145,8 @@ export function HeroSlider({ as: Heading = "h1" }: { as?: "h1" | "h2" }) {
                   videos.current[i] = el;
                 }}
                 className="hero-video h-full w-full object-cover"
-                src={src(s.id, "mp4")}
-                poster={src(s.id, "jpg")}
+                src={videoOf(s)}
+                poster={posterOf(s)}
                 muted
                 loop
                 playsInline
@@ -202,7 +206,7 @@ export function HeroSlider({ as: Heading = "h1" }: { as?: "h1" | "h2" }) {
             <span className="relative block aspect-[16/10] overflow-hidden rounded-2xl bg-ink-3">
               <Image
                 key={upcoming.id}
-                src={src(upcoming.id, "jpg")}
+                src={posterOf(upcoming)}
                 alt=""
                 fill
                 sizes="256px"

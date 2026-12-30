@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Award, CheckCircle2, Clock, Factory, House, MapPin, Phone, Sun } from "lucide-react";
-import { photo, site, stats } from "@/lib/site";
-import { projects } from "@/lib/projects";
-import { partners, process, services, whyUs } from "@/lib/content";
+import { photo } from "@/lib/site";
+import { getProjects, getServices, getSite, getTestimonials } from "@/lib/data";
 import { Counter } from "@/components/Counter";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -17,7 +16,13 @@ import { Magnetic, Parallax, Tilt } from "@/components/Motion";
 import { BrandMark, BrandShapes } from "@/components/Brand";
 import { SolarScene } from "@/components/solar/SolarScene";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [{ site, stats, heroSlides, whyUs, process, partners }, projects, services, testimonials] = await Promise.all([
+    getSite(),
+    getProjects(),
+    getServices(),
+    getTestimonials(),
+  ]);
   return (
     <>
       <VillaTour />
@@ -41,7 +46,7 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-      <HeroSlider as="h2" />
+      <HeroSlider as="h2" slides={heroSlides} />
 
       {/* ───────── About ───────── */}
       <section className="relative overflow-hidden py-28">
@@ -77,7 +82,7 @@ export default function HomePage() {
             >
               <Award className="h-10 w-10 text-accent" strokeWidth={1.3} />
               <div>
-                <p className="font-display text-2xl font-bold leading-none">{stats[0].value}+</p>
+                <p className="font-display text-2xl font-bold leading-none">{stats[0]?.value ?? 18}+</p>
                 <p className="text-xs text-white/60">Years of trust</p>
               </div>
             </Reveal>
@@ -139,7 +144,7 @@ export default function HomePage() {
               <Reveal key={s.title} delay={(i % 4) * 110} variant="up">
                 <Tilt max={5} className="h-full rounded-3xl">
                   <Link
-                    href={"href" in s ? s.href : "/services"}
+                    href={s.href ?? "/services"}
                     className="group relative block h-full overflow-hidden rounded-3xl bg-white p-8 transition duration-500 hover:shadow-[0_30px_60px_-25px_rgba(1,1,124,0.4)]"
                   >
                     <Image
@@ -346,7 +351,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ───────── Testimonials ───────── */}
+      {/* ───────── Testimonials (only when real reviews are published) ───────── */}
+      {testimonials.length > 0 && (
       <section className="py-28">
         <Reveal
           variant="zoom"
@@ -366,11 +372,12 @@ export default function HomePage() {
             <BrandMark light className="pointer-events-none absolute bottom-8 right-8 w-24 opacity-10" />
             <span className="eyebrow eyebrow-light">Client stories</span>
             <div className="mt-8">
-              <Testimonials />
+              <Testimonials items={testimonials} />
             </div>
           </div>
         </Reveal>
       </section>
+      )}
 
       {/* ───────── Partners marquee ───────── */}
       <section className="border-y border-navy/10 bg-white py-10">

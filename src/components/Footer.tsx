@@ -1,18 +1,19 @@
 import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
-import { navLinks, site } from "@/lib/site";
-import { projects } from "@/lib/projects";
+import { getProjects, getSite } from "@/lib/data";
+import { navLinks } from "@/lib/site";
 import { BrandShapes, Logo } from "./Brand";
 import { Facebook, Instagram, Linkedin, Youtube } from "./Icon";
 
-const socials = [
-  { href: site.socials.facebook, label: "Facebook", Icon: Facebook },
-  { href: site.socials.instagram, label: "Instagram", Icon: Instagram },
-  { href: site.socials.linkedin, label: "LinkedIn", Icon: Linkedin },
-  { href: site.socials.youtube, label: "YouTube", Icon: Youtube },
-];
-
-export function Footer() {
+export async function Footer() {
+  const [{ site }, projects] = await Promise.all([getSite(), getProjects()]);
+  // A profile left empty in the admin panel is not shown.
+  const socials = [
+    { href: site.socials.facebook, label: "Facebook", Icon: Facebook },
+    { href: site.socials.instagram, label: "Instagram", Icon: Instagram },
+    { href: site.socials.linkedin, label: "LinkedIn", Icon: Linkedin },
+    { href: site.socials.youtube, label: "YouTube", Icon: Youtube },
+  ].filter((s) => s.href);
   return (
     <footer className="relative overflow-hidden bg-ink text-white/70">
       <div className="h-1 w-full bg-gradient-to-r from-accent via-accent-light to-navy" />

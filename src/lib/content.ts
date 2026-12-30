@@ -11,6 +11,9 @@ export type HeroSlide = {
   text: string;
   href: string;
   cta: string;
+  /** Background video and poster. Defaults to /videos/<id>.mp4 and .jpg. */
+  video?: string;
+  poster?: string;
 };
 
 export const heroSlides: HeroSlide[] = [

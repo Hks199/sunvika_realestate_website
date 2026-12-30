@@ -59,8 +59,9 @@ const icons = {
 
 export type IconName = keyof typeof icons;
 
-export function Icon({ name, ...props }: { name: IconName } & LucideProps) {
-  const Cmp = icons[name];
+/** Icon names come from the admin panel, so an unknown name falls back instead of crashing. */
+export function Icon({ name, ...props }: { name: IconName | (string & {}) } & LucideProps) {
+  const Cmp = icons[name as IconName] ?? Building2;
   return <Cmp {...props} />;
 }
 

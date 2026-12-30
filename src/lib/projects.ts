@@ -21,6 +21,7 @@ export interface Project {
   description: string;
   highlights: string[];
   amenities: string[];
+  brochure?: string;
 }
 
 // Sample projects: replace with your real portfolio.

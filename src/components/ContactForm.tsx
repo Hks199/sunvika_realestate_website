@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
-import { projects } from "@/lib/projects";
+import { useProjectOptions } from "./SiteProvider";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -12,21 +12,50 @@ const inputCls =
 export function ContactForm({ compact = false, defaultInterest = "" }: { compact?: boolean; defaultInterest?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const projects = useProjectOptions();
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form));
+    const data: Record<string, unknown> = Object.fromEntries(new FormData(form));
+    // Picking a project links the lead to it in the CRM.
+    const project = projects.find((p) => p.name === data.interest);
     setStatus("sending");
     setError("");
     try {
-      const res = await fetch("/api/contact", {
+      // With NEXT_PUBLIC_API_URL set, leads go straight to the Sunvika backend (CRM);
+      // otherwise to the built-in /api/contact route.
+      const api = process.env.NEXT_PUBLIC_API_URL;
+      const params = new URLSearchParams(window.location.search);
+      const utm = Object.fromEntries(
+        ["source", "medium", "campaign", "term", "content"]
+          .map((k) => [k, params.get(`utm_${k}`)?.slice(0, 100)])
+          .filter(([, v]) => v),
+      );
+      const res = await fetch(api ? `${api}/api/v1/leads/enquiry` : "/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify(
+          api
+            ? {
+                ...data,
+                ...(project ? { projectSlug: project.slug } : {}),
+                source: { page: window.location.pathname, referrer: document.referrer.slice(0, 300), utm },
+              }
+            : data,
+        ),
       });
-      const json = (await res.json()) as { ok: boolean; error?: string };
-      if (!res.ok || !json.ok) throw new Error(json.error ?? "Something went wrong.");
+      const json = (await res.json()) as {
+        ok?: boolean;
+        success?: boolean;
+        error?: string | { message: string; details?: { field: string; message: string }[] };
+      };
+      if (!res.ok || !(json.ok ?? json.success)) {
+        const e = json.error;
+        const detail = typeof e === "object" ? e.details?.[0] : undefined;
+        const message = typeof e === "string" ? e : detail ? `Please check your ${detail.field}: it ${detail.message}.` : e?.message;
+        throw new Error(message ?? "Something went wrong.");
+      }
       setStatus("sent");
       form.reset();
     } catch (err) {

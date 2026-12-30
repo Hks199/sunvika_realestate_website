@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   BedDouble,
+  Download,
   Building,
   CalendarDays,
   Check,
@@ -13,21 +14,21 @@ import {
   Ruler,
   Sparkles,
 } from "lucide-react";
-import { getProject, projects } from "@/lib/projects";
-import { site } from "@/lib/site";
+import { getProject, getProjects, getSite } from "@/lib/data";
 import { ContactForm } from "@/components/ContactForm";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Reveal } from "@/components/Reveal";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+/** Projects that exist at build time are prerendered; ones added later in the admin panel render on first visit. */
+export async function generateStaticParams() {
+  return (await getProjects()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = await getProject(slug);
   if (!project) return { title: "Project not found" };
   return {
     title: `${project.name}: ${project.configuration} in ${project.location}`,
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const [project, projects, { site }] = await Promise.all([getProject(slug), getProjects(), getSite()]);
   if (!project) notFound();
 
   const facts = [
@@ -46,7 +47,7 @@ export default async function ProjectPage({ params }: Props) {
     { icon: Building, label: "Total units", value: project.units },
     { icon: CalendarDays, label: "Possession", value: project.possession },
     { icon: FileCheck2, label: "RERA no.", value: project.rera },
-  ];
+  ].filter((f) => f.value);
   const related = projects.filter((p) => p.slug !== project.slug).slice(0, 3);
 
   return (
@@ -168,8 +169,18 @@ export default async function ProjectPage({ params }: Props) {
               <p className="mt-2 text-stone">
                 Get the brochure, floor plans and price sheet, or book a free site visit.
               </p>
+              {project.brochure && (
+                <a
+                  href={project.brochure}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 flex items-center justify-center gap-2 rounded-full border border-navy/20 bg-white px-6 py-3 font-semibold text-navy transition hover:border-accent hover:text-accent-dark"
+                >
+                  <Download className="h-4 w-4" /> Download brochure
+                </a>
+              )}
               <div className="mt-6">
-                <ContactForm compact />
+                <ContactForm compact defaultInterest={project.name} />
               </div>
               <a href={site.phoneHref} className="mt-6 block text-center font-semibold text-accent-dark">
                 Or call {site.phone}

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Eye, Target, HeartHandshake } from "lucide-react";
-import { photo, site, stats } from "@/lib/site";
-import { whyUs } from "@/lib/content";
+import { getSite } from "@/lib/data";
+import { photo } from "@/lib/site";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { Counter } from "@/components/Counter";
@@ -10,10 +10,13 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { CtaBanner } from "@/components/CtaBanner";
 import { Icon } from "@/components/Icon";
 
-export const metadata: Metadata = {
-  title: "About Us",
-  description: `The story, values and team behind ${site.fullName}.`,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { site } = await getSite();
+  return {
+    title: "About Us",
+    description: `The story, values and team behind ${site.fullName}.`,
+  };
+}
 
 // Sample milestones: replace with your company's real history.
 const milestones = [
@@ -30,14 +33,15 @@ const pillars = [
   { icon: HeartHandshake, title: "Our Values", text: "Integrity, craftsmanship and transparency guide every decision we make." },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { site, stats, whyUs } = await getSite();
   return (
     <>
       <PageHero
         crumb="About"
         eyebrow="Our story"
         title={["Building trust,", { accent: "brick by brick" }]}
-        text={`For more than ${stats[0].value} years, ${site.fullName} has turned land into landmarks and houses into homes.`}
+        text={`For more than ${stats[0]?.value ?? 18} years, ${site.fullName} has turned land into landmarks and houses into homes.`}
         image={photo("photo-1600585154340-be6161a56a0c", 2400)}
       />
 

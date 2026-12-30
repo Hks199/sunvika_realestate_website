@@ -1,24 +1,30 @@
 import type { Metadata } from "next";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
-import { photo, site } from "@/lib/site";
+import { getSite } from "@/lib/data";
+import { photo } from "@/lib/site";
 import { PageHero } from "@/components/PageHero";
 import { ContactForm } from "@/components/ContactForm";
 import { Reveal } from "@/components/Reveal";
 import { Whatsapp } from "@/components/Icon";
 
-export const metadata: Metadata = {
-  title: "Contact Us",
-  description: `Book a free site visit or talk to a property advisor at ${site.fullName}.`,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { site } = await getSite();
+  return {
+    title: "Contact Us",
+    description: `Book a free site visit or talk to a property advisor at ${site.fullName}.`,
+  };
+}
 
-const cards = [
+const contactCards = (site: Awaited<ReturnType<typeof getSite>>["site"]) => [
   { icon: Phone, title: "Call us", value: site.phone, href: site.phoneHref },
   { icon: Mail, title: "Email us", value: site.email, href: `mailto:${site.email}` },
   { icon: MapPin, title: "Visit our office", value: site.address },
   { icon: Clock, title: "Working hours", value: site.hours },
 ];
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { site } = await getSite();
+  const cards = contactCards(site).filter((c) => c.value);
   return (
     <>
       <PageHero

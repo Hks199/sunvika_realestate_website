@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { photo } from "@/lib/site";
-import { process, services } from "@/lib/content";
+import { getServices, getSite } from "@/lib/data";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { CtaBanner } from "@/components/CtaBanner";
@@ -27,7 +27,8 @@ const details: Record<string, string[]> = {
   "Commercial Solar": ["25 kW to 1 MW+ plants", "CAPEX or zero-upfront RESCO", "Remote monitoring & maintenance"],
 };
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const [services, { process }] = await Promise.all([getServices(), getSite()]);
   return (
     <>
       <PageHero
@@ -64,7 +65,7 @@ export default function ServicesPage() {
                 <h2 className="mt-6 font-display text-4xl md:text-5xl">{s.title}</h2>
                 <p className="mt-5 text-lg leading-relaxed text-stone">{s.text}</p>
                 <ul className="mt-8 space-y-3">
-                  {details[s.title]?.map((d) => (
+                  {(s.features.length ? s.features : (details[s.title] ?? [])).map((d) => (
                     <li key={d} className="flex items-center gap-3 font-medium">
                       <span className="grid h-6 w-6 place-items-center rounded-full bg-accent text-white">
                         <Check className="h-3.5 w-3.5" />
@@ -74,10 +75,10 @@ export default function ServicesPage() {
                   ))}
                 </ul>
                 <Link
-                  href={"href" in s ? s.href : "/contact"}
+                  href={s.href ?? "/contact"}
                   className="group mt-10 inline-flex items-center gap-3 font-semibold text-accent-dark"
                 >
-                  {"href" in s ? "Explore solar solutions" : "Discuss your project"}
+                  {s.href?.startsWith("/solar") ? "Explore solar solutions" : s.href ? "Learn more" : "Discuss your project"}
                   <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" />
                 </Link>
               </Reveal>

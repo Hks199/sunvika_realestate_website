@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { MessageSquareText, Phone } from "lucide-react";
-import { site } from "@/lib/site";
+import { useSite } from "./SiteProvider";
 import { Whatsapp } from "./Icon";
 
 /** Thumb-friendly action bar on phones: call, WhatsApp or enquire in one tap. */
 export function MobileActions() {
+  const site = useSite();
   const [hidden, setHidden] = useState(true);
   const lastY = useRef(0);
 

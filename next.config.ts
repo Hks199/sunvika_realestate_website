@@ -1,5 +1,11 @@
 import type { NextConfig } from "next";
 
+/** Photos uploaded in the admin panel are served by the API at <API>/uploads/…. */
+const api = process.env.NEXT_PUBLIC_API_URL ? new URL(process.env.NEXT_PUBLIC_API_URL) : null;
+
+/** The admin panel is a separate app (svk_realestate_web_admin_panel) on its own port. */
+const adminUrl = (process.env.ADMIN_PANEL_URL ?? "http://localhost:3001").replace(/\/$/, "");
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
@@ -12,7 +18,27 @@ const nextConfig: NextConfig = {
         hostname: "images.unsplash.com",
         pathname: "/**",
       },
+      ...(api
+        ? [
+            {
+              protocol: api.protocol.replace(":", "") as "http" | "https",
+              hostname: api.hostname,
+              port: api.port,
+              pathname: "/uploads/**",
+            },
+          ]
+        : []),
     ],
+    // Only when the API itself runs on this machine (local development / testing).
+    dangerouslyAllowLocalIP: api?.hostname === "localhost" || api?.hostname === "127.0.0.1",
+  },
+  // /admin and /login on the website forward to the admin panel instead of a 404.
+  async redirects() {
+    return [
+      { source: "/admin", destination: `${adminUrl}/`, permanent: false },
+      { source: "/admin/:path*", destination: `${adminUrl}/:path*`, permanent: false },
+      { source: "/login", destination: `${adminUrl}/login`, permanent: false },
+    ];
   },
   turbopack: {
     rules: {

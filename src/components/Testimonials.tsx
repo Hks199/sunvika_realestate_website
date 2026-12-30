@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
-import { testimonials } from "@/lib/content";
+import type { TestimonialItem } from "@/lib/data";
 
-export function Testimonials() {
+export function Testimonials({ items: testimonials }: { items: TestimonialItem[] }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const total = testimonials.length;
@@ -34,7 +34,7 @@ export function Testimonials() {
             }`}
           >
             <div className="flex gap-1 text-accent">
-              {Array.from({ length: 5 }).map((_, s) => (
+              {Array.from({ length: t.rating }).map((_, s) => (
                 <Star key={s} className="h-4 w-4 fill-current" />
               ))}
             </div>
@@ -43,7 +43,7 @@ export function Testimonials() {
             </blockquote>
             <figcaption className="mt-6">
               <span className="font-semibold text-white">{t.name}</span>
-              <span className="text-white/50"> · {t.role}</span>
+              {t.role && <span className="text-white/50"> · {t.role}</span>}
             </figcaption>
           </figure>
         ))}
