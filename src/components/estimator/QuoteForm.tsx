@@ -92,6 +92,9 @@ export function QuoteForm({
         setBusy(false);
         return;
       }
+      // Close the pop-up before leaving: a modal <dialog> left open keeps the whole
+      // document unclickable, even after this page is hidden by the navigation.
+      onClose();
       router.push(`/estimator/quote/${json.data.token}`);
     } catch {
       setErrors({ form: "We could not reach our server. Please check your connection or call us." });

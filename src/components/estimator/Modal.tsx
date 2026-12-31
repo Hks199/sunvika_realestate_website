@@ -34,6 +34,10 @@ export function Modal({
     if (!open && d.open) d.close();
     return () => {
       document.body.style.overflow = "";
+      // Runs when the open state changes, on unmount, and when Next.js hides this page after a
+      // navigation (the page stays mounted, invisible). A modal <dialog> still open at that point
+      // would leave every other page unclickable, so it is always closed here.
+      if (d.open) d.close();
     };
   }, [open]);
 
