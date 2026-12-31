@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Award, CheckCircle2, Clock, Factory, House, MapPin, Phone, Sun } from "lucide-react";
 import { photo } from "@/lib/site";
-import { getProjects, getServices, getSite, getTestimonials } from "@/lib/data";
+import { featuredProjects, getProjects, getServices, getSite, getTestimonials } from "@/lib/data";
 import { Counter } from "@/components/Counter";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -275,7 +275,7 @@ export default async function HomePage() {
             text="Explore our ongoing, completed and upcoming developments across the city."
           />
           <div className="mt-12">
-            <ProjectGrid projects={projects} light limit={6} />
+            <ProjectGrid projects={featuredProjects(projects)} light limit={6} />
           </div>
           <Reveal className="mt-14 text-center">
             <Magnetic>

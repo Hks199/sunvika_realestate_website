@@ -183,9 +183,10 @@ interface ApiProject {
   description?: string;
   highlights?: string[];
   amenities?: string[];
+  isFeatured?: boolean;
 }
 
-const n = (v: number) => new Intl.NumberFormat("en-IN").format(v);
+const n =(v: number) => new Intl.NumberFormat("en-IN").format(v);
 
 function toProject(p: ApiProject): Project {
   const { min, max, unit = "sq. ft." } = p.area ?? {};
@@ -211,7 +212,18 @@ function toProject(p: ApiProject): Project {
     highlights: p.highlights ?? [],
     amenities: p.amenities ?? [],
     brochure: p.media.brochure,
+    featured: Boolean(p.isFeatured),
   };
+}
+
+/**
+ * The home page's "Featured projects": the projects marked Featured in the admin panel,
+ * in the admin's order. If none is marked, the first published ones are shown instead,
+ * so the section is never empty.
+ */
+export function featuredProjects(projects: Project[], limit = 6): Project[] {
+  const featured = projects.filter((p) => p.featured);
+  return (featured.length ? featured : projects).slice(0, limit);
 }
 
 /** Published projects, featured first (as ordered in the admin panel). */

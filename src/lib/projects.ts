@@ -22,6 +22,8 @@ export interface Project {
   highlights: string[];
   amenities: string[];
   brochure?: string;
+  /** Shown in the home page's "Featured projects" section (set in the admin panel). */
+  featured?: boolean;
 }
 
 // Sample projects: replace with your real portfolio.
