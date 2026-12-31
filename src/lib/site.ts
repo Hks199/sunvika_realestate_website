@@ -1,7 +1,14 @@
+/**
+ * The website's public address (for share links and search engines).
+ * Set NEXT_PUBLIC_SITE_URL to your domain. On Vercel it falls back to the project's production address.
+ */
+const vercelUrl = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000")).replace(/\/+$/, "");
+
 // Central company details. Edit these values to update the whole site.
 export const site = {
   name: "Sunvika",
-  url: "https://www.sunvika.in", // your live domain
+  url: SITE_URL,
   fullName: "Sunvika Builders & Developers",
   tagline: "Powering Tomorrow, Building Today",
   description:
