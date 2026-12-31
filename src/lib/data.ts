@@ -7,7 +7,7 @@ import type { EstimatorOverview, EstimatorPackage } from "./estimator";
 /**
  * Everything the website shows comes from the Sunvika API (managed in the admin panel).
  *
- * Caching: each read is cached for an hour and tagged. When someone saves in the admin
+ * Caching: each read is cached for a minute and tagged. When someone saves in the admin
  * panel, the API calls /api/revalidate with the tag, so the change shows on the next visit.
  * If the API is down or not configured, the built-in content in src/lib is used and the
  * API is tried again within a minute, so the site never breaks.
@@ -31,9 +31,15 @@ async function fetchApi<T>(path: string): Promise<T | null> {
   }
 }
 
-/** Cache lifetime: an hour for live data (refreshed on demand), a minute for the fallback. */
+/**
+ * Cache lifetime. Live data is re-read from the API at most once a minute, so an admin
+ * change shows within about a minute even if the API's refresh call never arrives
+ * (wrong secret, website address not set on the API). When that call does arrive, the
+ * change shows on the very next view. Kept up to a day, so a brief API outage never
+ * blanks the site. The built-in fallback is retried within a minute too.
+ */
 function lifetime(live: boolean) {
-  if (live) cacheLife("hours");
+  if (live) cacheLife({ stale: 60, revalidate: 60, expire: 86400 });
   else cacheLife("minutes");
 }
 

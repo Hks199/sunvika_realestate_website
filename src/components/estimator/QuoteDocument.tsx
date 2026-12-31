@@ -2,6 +2,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { CheckCircle2, ArrowUpRight } from "lucide-react";
 import { getSite } from "@/lib/data";
+import { SITE_URL } from "@/lib/site";
 import { groupBy, inr, inrShort, splitLines, type ExtraCharge, type ScopeItem, type TermGroup } from "@/lib/estimator";
 import { QuoteActions } from "./QuoteActions";
 
@@ -78,7 +79,7 @@ export async function QuoteDocument({ params }: { params: Promise<{ token: strin
 
   return (
     <div className="mx-auto max-w-4xl px-4">
-      <QuoteActions quoteNo={q.quoteNo} total={inrShort(q.total)} packageName={q.package.name} />
+      <QuoteActions quoteNo={q.quoteNo} total={inrShort(q.total)} packageName={q.package.name} shareUrl={`${SITE_URL}/estimator/quote/${token}`} />
 
       <article className="animate-fade-up overflow-hidden rounded-[2rem] bg-white shadow-[0_40px_100px_-50px_rgba(1,1,124,0.6)] ring-1 ring-navy/5 print:rounded-none print:shadow-none print:ring-0">
         {/* Letterhead */}
