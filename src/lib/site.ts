@@ -23,9 +23,9 @@ export const site = {
     "https://www.google.com/maps?q=Sunvika+Pvt.+Ltd.&ll=21.2309003,81.6396362&z=17&output=embed",
   founded: 2008,
   socials: {
-    facebook: "#",
-    instagram: "#",
-    linkedin: "#",
+    facebook: "https://www.facebook.com/sunvikaofficial",
+    instagram: "https://www.instagram.com/sunvikaofficial",
+    linkedin: "https://www.linkedin.com/in/hr-manager-70abb8441",
     youtube: "#",
   },
 };

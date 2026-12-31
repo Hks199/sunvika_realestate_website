@@ -3,17 +3,10 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { getProjects, getSite } from "@/lib/data";
 import { navLinks } from "@/lib/site";
 import { BrandShapes, Logo } from "./Brand";
-import { Facebook, Instagram, Linkedin, Youtube } from "./Icon";
+import { SocialIcons } from "./SocialLinks";
 
 export async function Footer() {
   const [{ site }, projects] = await Promise.all([getSite(), getProjects()]);
-  // A profile left empty in the admin panel is not shown.
-  const socials = [
-    { href: site.socials.facebook, label: "Facebook", Icon: Facebook },
-    { href: site.socials.instagram, label: "Instagram", Icon: Instagram },
-    { href: site.socials.linkedin, label: "LinkedIn", Icon: Linkedin },
-    { href: site.socials.youtube, label: "YouTube", Icon: Youtube },
-  ].filter((s) => s.href);
   return (
     <footer className="relative overflow-hidden bg-ink text-white/70">
       <div className="h-1 w-full bg-gradient-to-r from-accent via-accent-light to-navy" />
@@ -23,18 +16,7 @@ export async function Footer() {
         <div className="lg:col-span-4">
           <Logo className="h-12" />
           <p className="mt-6 max-w-sm leading-relaxed">{site.description}</p>
-          <div className="mt-8 flex gap-3">
-            {socials.map(({ href, label, Icon }) => (
-              <a
-                key={label}
-                href={href}
-                aria-label={label}
-                className="grid h-10 w-10 place-items-center rounded-full border border-white/15 transition hover:border-accent hover:bg-accent hover:text-white"
-              >
-                <Icon className="h-4 w-4" />
-              </a>
-            ))}
-          </div>
+          <SocialIcons socials={site.socials} className="mt-8" />
         </div>
 
         <div className="lg:col-span-2">

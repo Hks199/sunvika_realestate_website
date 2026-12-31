@@ -6,6 +6,7 @@ import { PageHero } from "@/components/PageHero";
 import { ContactForm } from "@/components/ContactForm";
 import { Reveal } from "@/components/Reveal";
 import { Whatsapp } from "@/components/Icon";
+import { SocialCards } from "@/components/SocialLinks";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { site } = await getSite();
@@ -71,6 +72,9 @@ export default async function ContactPage() {
               >
                 <Whatsapp className="h-6 w-6" /> Chat on WhatsApp
               </a>
+            </Reveal>
+            <Reveal delay={420}>
+              <SocialCards socials={site.socials} />
             </Reveal>
           </div>
 
