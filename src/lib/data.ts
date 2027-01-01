@@ -70,6 +70,7 @@ interface ApiSite {
   process: { title: string; text?: string }[];
   partners: string[];
   seo: { title?: string; description?: string; keywords?: string[]; ogImage?: string };
+  brochure?: { url?: string; label?: string };
 }
 
 const digits = (phone: string) => phone.replace(/\D/g, "");
@@ -124,6 +125,10 @@ function toSiteData(a: ApiSite): SiteData {
         linkedin: social(a.socials.linkedin),
         youtube: social(a.socials.youtube),
       },
+      // Until the API has a brochure section, the built-in brochure is used. An empty url hides the button.
+      brochure: a.brochure
+        ? { url: a.brochure.url ?? "", label: a.brochure.label || builtInSite.brochure.label }
+        : builtInSite.brochure,
     },
     stats: a.stats.map((s) => ({
       value: s.value,

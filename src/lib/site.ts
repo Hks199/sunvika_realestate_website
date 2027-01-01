@@ -28,6 +28,11 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/hr-manager-70abb8441",
     youtube: "#",
   },
+  /** Company brochure (PDF in S3, replaced from the admin panel: Site content → Brochure). Empty url hides the button. */
+  brochure: {
+    url: "https://api.sunvikahomes.com/uploads/2027/01/8082154a-38aa-439a-993c-b017c583a05f.pdf",
+    label: "Brochure",
+  },
 };
 
 export const navLinks = [

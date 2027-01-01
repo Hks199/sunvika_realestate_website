@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { BrochureButton } from "@/components/BrochureButton";
 import { Preloader } from "@/components/Preloader";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { MobileActions } from "@/components/MobileActions";
@@ -69,6 +70,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </Suspense>
           <main className="flex-1">{children}</main>
           <Footer />
+          {site.brochure.url && <BrochureButton label={site.brochure.label} />}
           <WhatsAppButton href={site.whatsappHref} />
           <MobileActions />
         </SiteProvider>
