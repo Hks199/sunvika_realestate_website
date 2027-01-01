@@ -446,7 +446,7 @@ export function VillaTour() {
     <section
       ref={section}
       aria-roledescription="carousel"
-      aria-label="3D villa tour"
+      aria-label="360° duplex tour"
       className="tour relative flex h-[100svh] min-h-[620px] select-none flex-col overflow-hidden bg-ink"
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") goTo(index + 1);
@@ -465,7 +465,7 @@ export function VillaTour() {
           {!failed && (
             <span className="absolute inset-0 grid place-items-center bg-ink/40">
               <span className="flex items-center gap-3 rounded-full bg-ink/70 px-5 py-3 text-sm font-semibold text-white backdrop-blur">
-                <Loader2 className="h-4 w-4 animate-spin text-accent" /> Loading 3D tour…
+                <Loader2 className="h-4 w-4 animate-spin text-accent" /> Loading 360° tour…
               </span>
             </span>
           )}
@@ -504,7 +504,7 @@ export function VillaTour() {
       {/* Copy */}
       <div className="pointer-events-none relative z-20 mx-auto flex w-full max-w-7xl flex-1 items-center px-5 pb-6 pt-32 lg:px-8">
         <div className="max-w-2xl">
-          <span className="eyebrow eyebrow-light animate-fade-up">3D villa tour · Sunvika homes</span>
+          <span className="eyebrow eyebrow-light animate-fade-up">360° duplex tour · Sample home</span>
           <h1 className="mt-6 font-display text-[2.6rem] font-extrabold leading-[1.05] text-white drop-shadow-[0_4px_30px_rgba(5,7,61,0.6)] sm:text-6xl lg:text-7xl">
             <span className="animate-fade-up block [--d:150ms]">Step inside your</span>
             <span className="text-accent-gradient animate-fade-up block [--d:300ms]">future home.</span>
@@ -547,6 +547,7 @@ export function VillaTour() {
         <div key={room.id} className="animate-swap inline-flex max-w-md items-start gap-4 rounded-2xl border border-white/15 bg-ink/50 p-4 pr-6 backdrop-blur-md">
           <span className="font-display text-3xl font-extrabold leading-none text-accent">{pad(index + 1)}</span>
           <span>
+            <span className="block text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-accent">{room.floor}</span>
             <span className="block font-display text-lg font-bold text-white">{room.name}</span>
             <span className="mt-0.5 block text-sm leading-snug text-white/65">{room.text}</span>
           </span>
@@ -561,7 +562,7 @@ export function VillaTour() {
             <br />
             360° tour
           </p>
-          <div className="hidden flex-1 grid-cols-6 gap-4 lg:grid" role="tablist" aria-label="Rooms">
+          <div className="hidden min-w-0 flex-1 grid-cols-9 gap-3 lg:grid" role="tablist" aria-label="Rooms">
             {tourRooms.map((r, i) => (
               <button
                 key={r.id}
@@ -573,12 +574,12 @@ export function VillaTour() {
               >
                 <span className="relative block h-[3px] overflow-hidden rounded-full bg-white/15">{progress(i)}</span>
                 <span
-                  className={`mt-3 flex items-center gap-2 text-sm font-semibold transition-colors duration-500 ${
+                  className={`mt-3 flex min-w-0 items-center gap-1.5 text-xs font-semibold transition-colors duration-500 ${
                     i === index ? "text-white" : "text-white/45 group-hover:text-white/80"
                   }`}
                 >
                   <span className={`font-display text-xs ${i === index ? "text-accent" : ""}`}>{pad(i + 1)}</span>
-                  <span className="truncate">{r.name}</span>
+                  <span className="truncate" title={r.name}>{r.name}</span>
                 </span>
               </button>
             ))}

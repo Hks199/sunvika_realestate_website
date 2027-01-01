@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
         hostname: "images.unsplash.com",
         pathname: "/**",
       },
+      // Thumbnails for project videos that are YouTube links.
+      { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" },
       ...(api
         ? [
             {

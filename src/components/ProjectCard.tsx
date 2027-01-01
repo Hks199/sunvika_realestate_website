@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin, Play } from "lucide-react";
 import type { Project } from "@/lib/projects";
 import { Tilt } from "./Motion";
+import { CardVideo } from "./ProjectVideo";
 
 const statusStyles: Record<Project["status"], string> = {
   Ongoing: "bg-accent text-white",
@@ -25,6 +26,7 @@ export function ProjectCard({ project }: { project: Project }) {
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             className="object-cover transition duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
           />
+          {project.video && <CardVideo src={project.video} />}
           <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-navy/80 to-transparent opacity-0 transition duration-700 group-hover:opacity-100" />
         </div>
@@ -39,6 +41,15 @@ export function ProjectCard({ project }: { project: Project }) {
             {project.category}
           </span>
         </div>
+
+        {project.video && (
+          <span className="absolute right-5 top-16 inline-flex items-center gap-1.5 rounded-full bg-black/45 py-1 pl-1.5 pr-3 text-xs font-semibold text-white backdrop-blur">
+            <span className="grid h-5 w-5 place-items-center rounded-full bg-accent">
+              <Play className="ml-px h-2.5 w-2.5 fill-current" />
+            </span>
+            Video tour
+          </span>
+        )}
 
         <div className="absolute inset-x-0 bottom-0 p-6 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2">
           <p className="flex items-center gap-1.5 text-sm text-white/70">

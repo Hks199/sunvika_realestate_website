@@ -56,6 +56,17 @@ export function ProjectGrid({
           </div>
         ))}
       </div>
+
+      {visible.length === 0 && (
+        <p
+          key={`empty-${filter}`}
+          className={`animate-fade-up mt-2 rounded-3xl border border-dashed px-6 py-14 text-center ${
+            light ? "border-white/20 text-white/60" : "border-ink/15 text-stone"
+          }`}
+        >
+          {filter === "All" ? "New projects are coming soon." : `No ${filter.toLowerCase()} projects right now. Check back soon.`}
+        </p>
+      )}
     </div>
   );
 }

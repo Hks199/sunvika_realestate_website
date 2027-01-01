@@ -11,12 +11,14 @@ import {
   Check,
   FileCheck2,
   MapPin,
+  PlayCircle,
   Ruler,
   Sparkles,
 } from "lucide-react";
 import { getProject, getProjects, getSite } from "@/lib/data";
 import { ContactForm } from "@/components/ContactForm";
 import { ProjectCard } from "@/components/ProjectCard";
+import { ProjectVideo } from "@/components/ProjectVideo";
 import { Reveal } from "@/components/Reveal";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -89,6 +91,14 @@ export default async function ProjectPage({ params }: Props) {
             <p className="text-white/80">
               Starting at <span className="font-display text-3xl text-accent">{project.price}</span>
             </p>
+            {project.video && (
+              <a
+                href="#video"
+                className="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 font-semibold text-white backdrop-blur transition hover:bg-accent"
+              >
+                <PlayCircle className="h-5 w-5" /> Watch video
+              </a>
+            )}
           </div>
         </div>
       </section>
@@ -115,6 +125,19 @@ export default async function ProjectPage({ params }: Props) {
               <h2 className="mt-4 font-display text-4xl md:text-5xl">About {project.name}</h2>
               <p className="mt-6 text-lg leading-relaxed text-stone">{project.description}</p>
             </Reveal>
+
+            {project.video && (
+              <div id="video" className="mt-12 scroll-mt-28">
+                <Reveal delay={80}>
+                  <h3 className="flex items-center gap-2 font-display text-2xl">
+                    <PlayCircle className="h-5 w-5 text-accent-dark" /> Video walk-through
+                  </h3>
+                  <div className="mt-6">
+                    <ProjectVideo src={project.video} poster={project.image} title={project.name} />
+                  </div>
+                </Reveal>
+              </div>
+            )}
 
             <Reveal delay={100} className="mt-12">
               <h3 className="flex items-center gap-2 font-display text-2xl">

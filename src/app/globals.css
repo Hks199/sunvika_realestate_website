@@ -374,6 +374,113 @@ h3 em {
     background-position: -200svh 50%;
   }
 }
+/* Duplex walkthrough: each scene fades in and the "camera" moves slowly through it. */
+.duplex-scene {
+  opacity: 0;
+}
+.duplex-scene[data-state="current"] {
+  z-index: 2;
+  opacity: 1;
+  animation: scene-in 1.6s var(--ease-out-expo) both;
+}
+/* The scene being left stays underneath, frozen where its camera stopped, until covered. */
+.duplex-scene[data-state="previous"] {
+  z-index: 1;
+  opacity: 1;
+}
+@keyframes scene-in {
+  from {
+    opacity: 0;
+    filter: blur(6px) brightness(1.15);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+.duplex-cam {
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+  animation-duration: var(--dwell, 7s);
+}
+[data-state="previous"] > .duplex-cam,
+[data-paused="true"] .duplex-cam {
+  animation-play-state: paused;
+}
+[data-state="next"] > .duplex-cam {
+  animation: none;
+}
+.duplex-cam[data-move="in"] {
+  animation-name: cam-in;
+}
+.duplex-cam[data-move="out"] {
+  animation-name: cam-out;
+}
+.duplex-cam[data-move="left"] {
+  animation-name: cam-left;
+}
+.duplex-cam[data-move="right"] {
+  animation-name: cam-right;
+}
+.duplex-cam[data-move="up"] {
+  animation-name: cam-up;
+}
+@keyframes cam-in {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.2);
+  }
+}
+@keyframes cam-out {
+  from {
+    transform: scale(1.22);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+@keyframes cam-left {
+  from {
+    transform: scale(1.16) translateX(3.5%);
+  }
+  to {
+    transform: scale(1.16) translateX(-3.5%);
+  }
+}
+@keyframes cam-right {
+  from {
+    transform: scale(1.16) translateX(-3.5%);
+  }
+  to {
+    transform: scale(1.16) translateX(3.5%);
+  }
+}
+@keyframes cam-up {
+  from {
+    transform: scale(1.18) translateY(4%);
+  }
+  to {
+    transform: scale(1.18) translateY(-4%);
+  }
+}
+/* Pointer parallax, set from script as --px / --py in the range -1..1. */
+.duplex-parallax {
+  transform: translate3d(calc(var(--px, 0) * -1.6%), calc(var(--py, 0) * -1.6%), 0) scale(1.04);
+  transition: transform 0.9s var(--ease-out-expo);
+}
+@media (prefers-reduced-motion: reduce) {
+  .duplex-cam,
+  [data-state="current"] > .duplex-cam {
+    animation: none;
+    transform: scale(1.04);
+  }
+  .duplex-parallax {
+    transform: none;
+  }
+}
+
 .tour-hint-icon {
   animation: hint-move 2.4s ease-in-out infinite;
 }

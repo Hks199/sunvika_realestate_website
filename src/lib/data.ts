@@ -212,6 +212,7 @@ function toProject(p: ApiProject): Project {
     highlights: p.highlights ?? [],
     amenities: p.amenities ?? [],
     brochure: p.media.brochure,
+    video: p.media.video || undefined,
     featured: Boolean(p.isFeatured),
   };
 }

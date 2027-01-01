@@ -22,6 +22,8 @@ export interface Project {
   highlights: string[];
   amenities: string[];
   brochure?: string;
+  /** Walk-through video: an uploaded MP4/WebM file or a YouTube link (set in the admin panel). */
+  video?: string;
   /** Shown in the home page's "Featured projects" section (set in the admin panel). */
   featured?: boolean;
 }
