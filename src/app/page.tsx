@@ -54,9 +54,10 @@ export default async function HomePage() {
         <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-5 lg:grid-cols-2 lg:px-8">
           <div className="relative">
             <Reveal variant="mask" className="relative aspect-[4/5] w-[82%] overflow-hidden rounded-[2rem] bg-sand">
+              {/* Building under construction in Ahmedabad, Gujarat: photo by Saumya Jain on Unsplash (unsplash.com/photos/2wqCQc9WpIw), Unsplash License. A stock photo, not a Sunvika site. */}
               <Image
-                src={photo("photo-1541888946425-d81bb19240f5", 1200)}
-                alt="Sunvika construction site"
+                src="/images/about-construction-ahmedabad.jpg"
+                alt="Concrete building under construction with scaffolding and safety nets in Ahmedabad, India"
                 fill
                 sizes="(min-width: 1024px) 40vw, 80vw"
                 className="object-cover"
