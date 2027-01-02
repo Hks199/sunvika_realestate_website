@@ -189,7 +189,7 @@ export function Estimator({ data }: { data: EstimatorOverview }) {
       )}
 
       {/* Mobile: the total stays in view */}
-      <div className="no-print fixed inset-x-3 bottom-[5.25rem] z-40 lg:hidden">
+      <div className="estimator-mobile-bar no-print fixed inset-x-3 bottom-[5.25rem] z-40 lg:hidden">
         <a
           href="#step-estimate"
           className="flex items-center justify-between gap-3 rounded-2xl bg-ink/95 px-5 py-3 text-white shadow-2xl ring-1 ring-white/10 backdrop-blur"

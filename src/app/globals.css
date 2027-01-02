@@ -1093,3 +1093,14 @@ h3 em {
 .range-light:focus-visible::-webkit-slider-thumb {
   box-shadow: 0 0 0 6px rgba(1, 1, 124, 0.35);
 }
+
+/* The estimator's mobile summary bar sits just above the bottom action bar:
+   lift the floating brochure and back-to-top buttons clear of it on that page. */
+@media (width < 64rem) {
+  body:has(.estimator-mobile-bar) .float-brochure {
+    bottom: 10.5rem;
+  }
+  body:has(.estimator-mobile-bar) .float-top {
+    bottom: 14.5rem;
+  }
+}

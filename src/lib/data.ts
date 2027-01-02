@@ -71,6 +71,7 @@ interface ApiSite {
   partners: string[];
   seo: { title?: string; description?: string; keywords?: string[]; ogImage?: string };
   brochure?: { url?: string; label?: string };
+  rateCard?: { url?: string; label?: string };
 }
 
 const digits = (phone: string) => phone.replace(/\D/g, "");
@@ -129,6 +130,9 @@ function toSiteData(a: ApiSite): SiteData {
       brochure: a.brochure
         ? { url: a.brochure.url ?? "", label: a.brochure.label || builtInSite.brochure.label }
         : builtInSite.brochure,
+      rateCard: a.rateCard
+        ? { url: a.rateCard.url ?? "", label: a.rateCard.label || builtInSite.rateCard.label }
+        : builtInSite.rateCard,
     },
     stats: a.stats.map((s) => ({
       value: s.value,

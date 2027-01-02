@@ -33,6 +33,11 @@ export const site = {
     url: "https://api.sunvikahomes.com/uploads/2027/01/8082154a-38aa-439a-993c-b017c583a05f.pdf",
     label: "Brochure",
   },
+  /** Rate card (PDF in S3, replaced from the admin panel: Site content → Downloads). Empty url hides the estimator button. */
+  rateCard: {
+    url: "https://api.sunvikahomes.com/uploads/2027/01/6848ebb8-542b-40f7-a1fc-33bd5bbfdbc7.pdf",
+    label: "Download rate card",
+  },
 };
 
 export const navLinks = [

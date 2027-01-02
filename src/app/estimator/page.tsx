@@ -4,6 +4,7 @@ import { Building2, Calculator, Layers, Phone, ShieldCheck } from "lucide-react"
 import { PageHero } from "@/components/PageHero";
 import { Counter } from "@/components/Counter";
 import { Estimator } from "@/components/estimator/Estimator";
+import { RateCardBand, RateCardButton } from "@/components/RateCardLink";
 import { getEstimator, getSite } from "@/lib/data";
 import { photo } from "@/lib/site";
 
@@ -53,6 +54,7 @@ export default async function EstimatorPage() {
               ))}
             </div>
           </div>
+          {site.rateCard.url && <RateCardBand label={site.rateCard.label} />}
           <Suspense fallback={<div className="mx-auto h-[60vh] max-w-7xl px-5 py-10 lg:px-8"><div className="skeleton h-full rounded-[2rem]" /></div>}>
             <Estimator data={data} />
           </Suspense>
@@ -68,6 +70,11 @@ export default async function EstimatorPage() {
           >
             <Phone className="h-5 w-5" /> {site.phone}
           </a>
+          {site.rateCard.url && (
+            <div className="mt-6">
+              <RateCardButton label={site.rateCard.label} />
+            </div>
+          )}
         </section>
       )}
     </>
